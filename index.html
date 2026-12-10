@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lautaro Risso — Backend Java · Fintech</title>
+<meta name="description" content="Backend engineer Java / Spring. Pagos idempotentes, transacciones atómicas, mensajería confiable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--accent:#C6F24E;--ink:#0E100D;--paper:#EFEDE4;--muted:#9BA394;--soft:#C9C6BA;--line:#2B2F27}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif}
+a{color:inherit}a:hover{opacity:.8}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+.tear{height:10px;background:radial-gradient(circle at 10px 0,transparent 9px,var(--paper) 10px) 0 0/20px 100% repeat-x}
+.lead{flex:1 1 auto;border-bottom:2px dotted #B9B5A6;transform:translateY(-5px);min-width:24px}
+.lang{min-width:44px;min-height:36px;border:0;border-radius:999px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;cursor:pointer;background:transparent;color:var(--soft)}
+.lang[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
+.flowrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:16px;align-items:center}
+.navlink{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.flowrow{font-size:11px!important;gap:8px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:32px">Lautaro Risso — Backend Java. <a href="https://github.com/lautarorisso">GitHub</a> · <a href="https://www.linkedin.com/in/rissolautaro">LinkedIn</a></p></noscript>
+<script>
+const COPY = {
+  es: {
+    navMov: 'movimientos', navRec: 'comprobantes', navBal: 'saldo', navOpen: '● disponible para fintech', langLabel: 'Idioma',
+    eyebrow: 'Estado de cuenta · Backend Java · Java 21 / Spring',
+    h1a: 'Cobrar una vez.', h1b: 'Exactamente una.',
+    heroA: 'Soy Lautaro, backend engineer. Diseño APIs y microservicios para el caso feo: el webhook que llega dos veces, la reserva que vence a mitad del pago, el servicio que no contesta. Todo se levanta con',
+    heroB: 'y viene con tests.', charged: 'cobrado',
+    flowLabel: 'Flujo de un pago entre la Tienda y la Billetera', store: 'Tienda', wallet: 'Billetera', flowHead: 'pedido #1042 · log en vivo',
+    finalLabel: 'estado final:', finalState: 'PAID · stock vendido ×1 · saldo cuadra', twoSystems: 'dos sistemas míos, integrados',
+    movTitle: 'Movimientos', movSub: 'Lo que un equipo fintech pide hoy, y dónde lo podés auditar en mi código.',
+    colConcept: 'Concepto', colDetail: 'Detalle', colProof: 'Comprobante',
+    recTitle: 'Comprobantes', recSub: 'Mi proyecto principal son dos: una tienda que cobra con una billetera digital que también construí. Se integran como un comercio y una billetera reales, con webhooks firmados de por medio.',
+    receipt: 'Comprobante', seeRepo: 'ver repositorio →',
+    balEyebrow: 'Saldo disponible', balSub: 'Todo lo de abajo está usado en un repo público, con tests. Nada de logos de un tutorial.',
+    ctaA: 'Busco equipo en', ctaSub: 'Pagos, billeteras, conciliación, riesgo. Si en tu equipo un bug se mide en plata, quiero estar ahí.',
+    transferTo: 'Transferir a', alias: 'contratar.a.lautaro', concept: 'Concepto', education: 'Formación', fee: 'Comisión',
+    confirm: 'Confirmar → escribirme', footA: 'LR/ · fin del estado de cuenta', footB: 'saldo: cuadra',
+    steps: [
+      ['reserva stock · TTL', 'crea el cobro del pedido', ''],
+      ['', 'débito + crédito en una sola transacción', 'confirma el comprador'],
+      ['', 'webhook firmado HMAC-SHA256', 'avisa'],
+      ['no responde', 'reintento con backoff exponencial', 'reintenta'],
+      ['valida firma', 'webhook repetido → ignorado (idempotente)', ''],
+      ['relee el pago', 'GET pago → aprobado → PAID', 'fuente de verdad']
+    ],
+    pillars: [
+      ['Idempotencia', 'Webhooks repetidos, cancelaciones o vencimientos nunca descuentan ni cobran dos veces. Antes de cambiar estado, se relee la fuente de verdad.', 'Tienda · Billetera'],
+      ['Transacciones atómicas', 'Débito al comprador y crédito al comercio viajan juntos: o se aplican los dos, o ninguno. Los saldos siempre cierran.', 'Billetera'],
+      ['Consistencia bajo concurrencia', 'Stock disponible, reservado y vendido por separado; las reservas vencen y un job las libera. Pago aprobado con reserva vencida: recupera stock o reembolsa.', 'Tienda'],
+      ['Mensajería confiable', 'Transactional outbox, entrega at-least-once con deduplicación y dead-letter queue. Ningún evento se pierde en silencio.', 'Incident Mgmt System'],
+      ['Seguridad e identidad', 'Keycloak con OAuth2 (refresh token, client credentials por comercio), JWT con roles, firmas HMAC, rate limiting, errores RFC 7807.', 'Billetera · Tienda · IMS'],
+      ['Calidad verificable', 'Tests de integración con Testcontainers contra bases reales, CI en GitHub Actions, contratos OpenAPI y Postman generado en CI.', 'Todos los repos']
+    ],
+    receipts: [
+      { kind: 'billetera · microservicios', name: 'Digital Money House', shot: 'Captura: pantalla de pago', lines: [
+        ['Cobros atómicos', 'Débito y crédito en una transacción.'],
+        ['Webhooks', 'Firmados con HMAC-SHA256, reintentos con backoff.'],
+        ['Identidad', 'Keycloak: refresh token y client credentials por comercio.'],
+        ['Cuentas', 'Saldos, alias y CVU, tarjetas con Luhn, transferencias.'],
+        ['Sandbox', 'Cada visitante recibe una billetera de prueba con saldo.']] },
+      { kind: 'pagos · stock · pedidos', name: 'Tienda — eCommerce API', shot: 'Captura: línea de tiempo de un pedido', lines: [
+        ['Pagos idempotentes', 'Relee el pago desde la billetera antes de tocar el pedido.'],
+        ['Stock consistente', 'Reservas con vencimiento; nunca se descuenta dos veces.'],
+        ['Ciclo completo', 'Despacho, entrega, devoluciones y reembolsos con timeline.'],
+        ['Seguridad', 'JWT con roles, rate limiting por IP, RFC 7807.'],
+        ['~150 tests', 'Integración con PostgreSQL real vía Testcontainers.']] }
+    ],
+    others: [
+      'Microservicios con RabbitMQ: outbox, at-least-once con dedup y DLQ, circuit breakers en el gateway, JWT con token relay.',
+      'Configuración centralizada por servicio, descubierta vía Eureka.',
+      'API REST con JWT, roles, estados de publicación, rate limiting y caché.'
+    ],
+    stackGroups: ['Core', 'Datos', 'Mensajería', 'Identidad', 'Testing', 'Entrega'],
+    msgItems: 'RabbitMQ · transactional outbox · dead-letter queues · webhooks firmados'
+  },
+  en: {
+    navMov: 'ledger', navRec: 'receipts', navBal: 'balance', navOpen: '● open to fintech roles', langLabel: 'Language',
+    eyebrow: 'Account statement · Java backend · Java 21 / Spring',
+    h1a: 'Charge once.', h1b: 'Exactly once.',
+    heroA: 'I’m Lautaro, a backend engineer. I design APIs and microservices for the ugly case: the webhook that arrives twice, the reservation that expires mid-payment, the service that stops answering. Everything starts with',
+    heroB: 'and ships with tests.', charged: 'charged',
+    flowLabel: 'Payment flow between the Store and the Wallet', store: 'Store', wallet: 'Wallet', flowHead: 'order #1042 · live log',
+    finalLabel: 'final state:', finalState: 'PAID · stock sold ×1 · balance reconciles', twoSystems: 'two systems I built, integrated',
+    movTitle: 'Ledger', movSub: 'What fintech teams ask for today, and where you can audit it in my code.',
+    colConcept: 'Item', colDetail: 'Detail', colProof: 'Proof',
+    recTitle: 'Receipts', recSub: 'My main project is two projects: an online store that takes payments through a digital wallet I also built. They integrate like a real merchant and wallet, with signed webhooks in between.',
+    receipt: 'Receipt', seeRepo: 'view repository →',
+    balEyebrow: 'Available balance', balSub: 'Everything below is used in a public repo, with tests. No logos from a tutorial.',
+    ctaA: 'Looking for a team in', ctaSub: 'Payments, wallets, reconciliation, risk. If a bug on your team is measured in money, I want to be there.',
+    transferTo: 'Transfer to', alias: 'hire.lautaro', concept: 'Reference', education: 'Training', fee: 'Fee',
+    confirm: 'Confirm → email me', footA: 'LR/ · end of statement', footB: 'balance: reconciled',
+    steps: [
+      ['reserves stock · TTL', 'creates the order charge', ''],
+      ['', 'debit + credit in one transaction', 'buyer confirms'],
+      ['', 'HMAC-SHA256 signed webhook', 'notifies'],
+      ['no response', 'retry with exponential backoff', 'retries'],
+      ['verifies signature', 'duplicate webhook → ignored (idempotent)', ''],
+      ['re-reads payment', 'GET payment → approved → PAID', 'source of truth']
+    ],
+    pillars: [
+      ['Idempotency', 'Duplicate webhooks, cancellations or expirations never deduct or charge twice. State is re-read from the source of truth before it changes.', 'Store · Wallet'],
+      ['Atomic transactions', 'The buyer’s debit and the merchant’s credit travel together: both apply or neither does. Balances always reconcile.', 'Wallet'],
+      ['Consistency under concurrency', 'Available, reserved and sold stock tracked apart; reservations expire and a job releases them. Approved payment on an expired reservation: stock is recovered or refunded.', 'Store'],
+      ['Reliable messaging', 'Transactional outbox, at-least-once delivery with deduplication and a dead-letter queue. No event is silently lost.', 'Incident Mgmt System'],
+      ['Security and identity', 'Keycloak with OAuth2 (refresh tokens, client credentials per merchant), role-based JWT, HMAC signatures, rate limiting, RFC 7807 errors.', 'Wallet · Store · IMS'],
+      ['Verifiable quality', 'Integration tests with Testcontainers against real databases, CI on GitHub Actions, OpenAPI contracts and a CI-generated Postman collection.', 'Every repo']
+    ],
+    receipts: [
+      { kind: 'wallet · microservices', name: 'Digital Money House', shot: 'Screenshot: payment screen', lines: [
+        ['Atomic charges', 'Debit and credit in a single transaction.'],
+        ['Webhooks', 'Signed with HMAC-SHA256, retried with backoff.'],
+        ['Identity', 'Keycloak: refresh tokens and client credentials per merchant.'],
+        ['Accounts', 'Balances, alias and CVU, Luhn-validated cards, transfers.'],
+        ['Sandbox', 'Every visitor gets a funded test wallet.']] },
+      { kind: 'payments · stock · orders', name: 'Store — eCommerce API', shot: 'Screenshot: order timeline', lines: [
+        ['Idempotent payments', 'Re-reads the payment from the wallet before touching the order.'],
+        ['Consistent stock', 'Expiring reservations; never deducted twice.'],
+        ['Full lifecycle', 'Shipping, delivery, returns and refunds with a timeline.'],
+        ['Security', 'Role-based JWT, per-IP rate limiting, RFC 7807.'],
+        ['~150 tests', 'Integration against real PostgreSQL via Testcontainers.']] }
+    ],
+    others: [
+      'Microservices on RabbitMQ: outbox, at-least-once with dedup and DLQ, gateway circuit breakers, JWT token relay.',
+      'Centralized per-service configuration, discovered through Eureka.',
+      'REST API with JWT, roles, publishing states, rate limiting and caching.'
+    ],
+    stackGroups: ['Core', 'Data', 'Messaging', 'Identity', 'Testing', 'Delivery'],
+    msgItems: 'RabbitMQ · transactional outbox · dead-letter queues · signed webhooks'
+  }
+  };
+
+const LINKS = {
+  github: 'https://github.com/lautarorisso',
+  linkedin: 'https://www.linkedin.com/in/rissolautaro',
+  email: 'mailto:lautarorisso77@gmail.com'
+};
+const RECEIPT_META = [
+  { code: '0001', tech: 'Java 21 · Spring Boot 3.5 · Spring Cloud · Keycloak · MySQL · Flyway · Docker', url: 'https://github.com/lautarorisso/digital-money-house' },
+  { code: '0002', tech: 'Java 21 · Spring Boot 4 · Spring Security · PostgreSQL · Testcontainers · Astro', url: 'https://github.com/lautarorisso/eCommerce-api' }
+];
+const OTHER_META = [
+  { name: 'Incident Management System', tech: 'Spring Cloud · RabbitMQ · MongoDB', url: 'https://github.com/lautarorisso/incident-management-system' },
+  { name: 'Config Server', tech: 'Spring Cloud Config', url: 'https://github.com/lautarorisso/config-server' },
+  { name: 'Blogging Platform API', tech: 'Spring Boot · PostgreSQL', url: 'https://github.com/lautarorisso/blogging-platform-api' }
+];
+const STACK_ITEMS = [
+  'Java 21 · Spring Boot 3.5 / 4 · Spring Security · Spring Cloud (Gateway, Eureka, OpenFeign, Config)',
+  'PostgreSQL · MySQL · MongoDB · JPA / Hibernate · Flyway · MapStruct',
+  null,
+  'Keycloak · OAuth2 / OIDC · JWT · HMAC-SHA256',
+  'JUnit 5 · Mockito · MockMvc · Testcontainers',
+  'Docker · Docker Compose · GitHub Actions · OpenAPI · Maven'
+];
+const FLOW_DIRS = [['r'], ['r', 'var(--muted)'], ['l'], ['l', '#E2674A'], ['l', 'var(--muted)'], ['r', 'var(--accent)']];
+
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function render(lang) {
+  const t = COPY[lang] || COPY.es;
+  document.documentElement.lang = lang;
+  const btn = (href, label, extra = '') => `<a href="${href}" class="navlink" ${extra}>${esc(label)}</a>`;
+
+  const flow = t.steps.map((s, i) => {
+    const [dir, color = 'var(--paper)'] = FLOW_DIRS[i];
+    return `<div class="mono flowrow" style="padding:12px 0;border-bottom:1px dashed var(--line);font-size:13px">
+      <span style="color:var(--muted)">${esc(s[0])}</span>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="text-align:center;line-height:1.4">${esc(s[1])}</span>
+        <div style="display:flex;align-items:center;color:${color}">
+          ${dir === 'l' ? '<span aria-hidden="true" style="font-size:14px;line-height:1">◀</span>' : ''}
+          <span style="flex:1;height:2px;background:${color}"></span>
+          ${dir === 'r' ? '<span aria-hidden="true" style="font-size:14px;line-height:1">▶</span>' : ''}
+        </div>
+      </div>
+      <span style="color:var(--muted);text-align:right">${esc(s[2])}</span>
+    </div>`;
+  }).join('');
+
+  const pillars = t.pillars.map((p, i) => `
+    <div style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:22px 0;border-bottom:1px solid #CFCBBD;align-items:baseline">
+      <span class="mono" style="flex:0 0 48px;font-size:13px;color:#55584C">${String(i + 1).padStart(3, '0')}</span>
+      <h3 style="flex:1 1 260px;margin:0;font-size:22px;line-height:1.2">${esc(p[0])}</h3>
+      <p style="flex:2 1 380px;margin:0;font-size:15px;line-height:1.6;color:#3D4036">${esc(p[1])}</p>
+      <span class="mono" style="flex:0 1 200px;text-align:right;font-size:12px;line-height:1.5">${esc(p[2])}</span>
+    </div>`).join('');
+
+  const receipts = t.receipts.map((r, i) => {
+    const m = RECEIPT_META[i];
+    const lines = r.lines.map((l) => `
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;gap:8px;align-items:flex-end"><span style="font-weight:700">${esc(l[0])}</span><span class="lead"></span><span style="color:#2F6B00;font-weight:700">OK</span></div>
+        <span style="font-family:Inter,sans-serif;font-size:14px;color:#3D4036">${esc(l[1])}</span>
+      </div>`).join('');
+    return `<article style="color:#15170F;display:flex;flex-direction:column">
+      <div class="tear" aria-hidden="true"></div>
+      <div style="background:var(--paper);padding:24px 28px 28px;display:flex;flex-direction:column;gap:18px">
+        <div class="mono" style="display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55584C"><span>${esc(t.receipt)} ${m.code}</span><span>${esc(r.kind)}</span></div>
+        <h3 style="margin:0;font-size:32px;line-height:1.05;letter-spacing:-.01em">${esc(r.name)}</h3>
+        <div class="mono" style="display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.45">${lines}</div>
+        <div class="mono" style="border-top:2px dashed #B9B5A6;padding-top:14px;display:flex;flex-direction:column;gap:12px;font-size:12px;line-height:1.6;color:#3D4036">
+          <span>${esc(m.tech)}</span>
+          <a href="${m.url}" style="color:#15170F;font-weight:700;min-height:44px;display:inline-flex;align-items:center">${esc(t.seeRepo)}</a>
+        </div>
+      </div>
+      <div class="tear" aria-hidden="true" style="transform:rotate(180deg)"></div>
+    </article>`;
+  }).join('');
+
+  const others = OTHER_META.map((o, i) => `
+    <a href="${o.url}" style="display:flex;flex-wrap:wrap;gap:6px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none">
+      <span style="flex:0 1 320px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px">${esc(o.name)}</span>
+      <span style="flex:1 1 420px;min-width:0;font-size:15px;line-height:1.6;color:var(--soft)">${esc(t.others[i])}</span>
+      <span class="mono" style="font-size:12px;color:var(--muted)">${esc(o.tech)}</span>
+    </a>`).join('');
+
+  const stack = t.stackGroups.map((g, i) => `
+    <div style="display:flex;flex-wrap:wrap;gap:10px 24px;padding:18px 0;border-bottom:1px dashed var(--line);align-items:baseline">
+      <span class="mono" style="flex:0 0 150px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)">${esc(g)}</span>
+      <span style="flex:1 1 320px;font-size:16px;line-height:1.6">${esc(STACK_ITEMS[i] ?? t.msgItems)}</span>
+    </div>`).join('');
+
+  const kv = (k, v) => `<div style="display:flex;gap:8px"><span>${esc(k)}</span><span class="lead"></span><span style="font-weight:700">${esc(v)}</span></div>`;
+
+  document.getElementById('app').innerHTML = `
+<header class="wrap" style="padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between">
+  <a href="#top" class="mono" style="font-weight:700;font-size:15px;text-decoration:none;letter-spacing:.04em">LR/ <span style="color:var(--muted);font-weight:400">lautaro risso</span></a>
+  <nav class="mono" style="display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;align-items:center">
+    ${btn('#movimientos', t.navMov)}${btn('#comprobantes', t.navRec)}${btn('#saldo', t.navBal)}
+    <a href="#transferir" class="navlink" style="padding:0 16px;border:1px solid var(--accent);color:var(--accent);border-radius:999px">${esc(t.navOpen)}</a>
+    <div role="group" aria-label="${esc(t.langLabel)}" style="display:inline-flex;padding:4px;gap:2px;border:1px solid var(--line);border-radius:999px">
+      <button type="button" class="lang" data-lang="es" aria-pressed="${lang === 'es'}">ES</button>
+      <button type="button" class="lang" data-lang="en" aria-pressed="${lang === 'en'}">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section id="top" class="wrap" style="padding-top:72px;padding-bottom:40px;display:flex;flex-direction:column;gap:28px">
+  <p class="mono" style="margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">${esc(t.eyebrow)}</p>
+  <h1 style="margin:0;font-size:clamp(52px,9vw,128px);line-height:.92;letter-spacing:-.04em;font-weight:700"><span style="display:block">${esc(t.h1a)}</span><span style="display:block;color:var(--accent)">${esc(t.h1b)}</span></h1>
+  <div style="display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-end;justify-content:space-between">
+    <p style="margin:0;font-size:19px;line-height:1.6;color:var(--soft);max-width:600px;flex:1 1 420px">${esc(t.heroA)} <span class="mono" style="color:var(--paper)">docker compose up</span> ${esc(t.heroB)}</p>
+    <div class="mono" style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)">
+      <span style="text-decoration:line-through;text-decoration-color:#E2674A;text-decoration-thickness:2px">${esc(t.charged)} ×2</span>
+      <span aria-hidden="true">→</span>
+      <span style="background:var(--accent);color:var(--ink);padding:6px 10px;border-radius:4px;font-weight:700">${esc(t.charged)} ×1</span>
+    </div>
+  </div>
+</section>
+
+<section aria-label="${esc(t.flowLabel)}" class="wrap" style="padding-top:24px;padding-bottom:96px">
+  <div style="border:1px solid var(--line);border-radius:16px;padding:28px 28px 20px;background:#13160F;overflow-x:auto">
+    <div class="mono flowrow" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid var(--line)">
+      <span>${esc(t.store)} <span style="color:var(--muted)">· e-commerce</span></span>
+      <span style="text-align:center;color:var(--muted)">${esc(t.flowHead)}</span>
+      <span style="text-align:right">${esc(t.wallet)} <span style="color:var(--muted)">· DMH</span></span>
+    </div>
+    ${flow}
+    <p class="mono" style="margin:0;padding-top:14px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>${esc(t.finalLabel)} <span style="color:var(--accent)">${esc(t.finalState)}</span></span><span>${esc(t.twoSystems)}</span></p>
+  </div>
+</section>
+
+<section id="movimientos" style="background:var(--paper);color:#15170F">
+  <div class="wrap" style="padding-top:88px;padding-bottom:88px;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+      <h2 style="margin:0;font-size:48px;line-height:1;letter-spacing:-.02em">${esc(t.movTitle)}</h2>
+      <p class="mono" style="margin:0;font-size:13px;color:#55584C;max-width:420px">${esc(t.movSub)}</p>
+    </div>
+    <div style="display:flex;flex-direction:column;border-top:2px solid #15170F">
+      <div class="mono" style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#55584C;border-bottom:1px solid #15170F">
+        <span style="flex:0 0 48px">N°</span><span style="flex:1 1 260px">${esc(t.colConcept)}</span><span style="flex:2 1 380px">${esc(t.colDetail)}</span><span style="flex:0 1 200px;text-align:right">${esc(t.colProof)}</span>
+      </div>
+      ${pillars}
+    </div>
+  </div>
+</section>
+
+<section id="comprobantes" class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;flex-direction:column;gap:14px;max-width:760px">
+    <h2 style="margin:0;font-size:48px;line-height:1;letter-spacing:-.02em">${esc(t.recTitle)}</h2>
+    <p style="margin:0;font-size:17px;line-height:1.6;color:var(--soft)">${esc(t.recSub)}</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:32px;align-items:start">${receipts}</div>
+  <div style="display:flex;flex-direction:column;border-top:1px solid var(--line)">${others}</div>
+</section>
+
+<section id="saldo" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap" style="padding-top:88px;padding-bottom:88px;display:flex;flex-wrap:wrap;gap:48px">
+    <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px">
+      <p class="mono" style="margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">${esc(t.balEyebrow)}</p>
+      <h2 style="margin:0;font-size:48px;line-height:1;letter-spacing:-.02em">Stack</h2>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:var(--soft);max-width:380px">${esc(t.balSub)}</p>
+    </div>
+    <div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column">${stack}</div>
+  </div>
+</section>
+
+<section id="transferir" class="wrap" style="padding-top:96px;padding-bottom:64px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+  <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:20px">
+    <h2 style="margin:0;font-size:clamp(44px,6vw,80px);line-height:.95;letter-spacing:-.03em">${esc(t.ctaA)} <span style="color:var(--accent)">fintech.</span></h2>
+    <p style="margin:0;font-size:18px;line-height:1.6;color:var(--soft);max-width:520px">${esc(t.ctaSub)}</p>
+  </div>
+  <div style="flex:1 1 420px;background:var(--paper);color:#15170F;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px">
+    <p class="mono" style="margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#55584C">${esc(t.transferTo)}</p>
+    <div style="display:flex;align-items:center;gap:16px">
+      <span aria-hidden="true" style="width:52px;height:52px;border-radius:50%;background:#15170F;color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px">LR</span>
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:20px">Lautaro Risso</span><span class="mono" style="font-size:13px;color:#55584C">alias: ${esc(t.alias)}</span></div>
+    </div>
+    <div class="mono" style="display:flex;flex-direction:column;gap:10px;font-size:13px;border-top:1px dashed #B9B5A6;padding-top:16px">
+      ${kv(t.concept, 'Backend Java · Fintech')}${kv(t.education, 'Digital House')}${kv(t.fee, '$ 0')}
+    </div>
+    <a href="${LINKS.email}" style="display:flex;align-items:center;justify-content:center;min-height:54px;background:#15170F;color:var(--paper);text-decoration:none;border-radius:12px;font-weight:600;font-size:16px">${esc(t.confirm)}</a>
+    <div class="mono" style="display:flex;gap:12px;font-size:13px">
+      <a href="${LINKS.linkedin}" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #15170F;border-radius:10px;text-decoration:none">LinkedIn</a>
+      <a href="${LINKS.github}" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #15170F;border-radius:10px;text-decoration:none">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap mono" style="padding-bottom:48px">
+  <div style="padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)"><span>${esc(t.footA)}</span><span>${esc(t.footB)}</span></div>
+</footer>`;
+
+  document.querySelectorAll('.lang').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+}
+
+function setLang(lang) {
+  try { localStorage.setItem('lang', lang); } catch (_) {}
+  const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.lang : null;
+  render(lang);
+  if (focused) document.querySelector(`.lang[data-lang="${lang}"]`)?.focus();
+}
+
+(function init() {
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (_) {}
+  const browserEs = (navigator.language || 'es').toLowerCase().startsWith('es');
+  const lang = saved === 'es' || saved === 'en' ? saved : (browserEs ? 'es' : 'en');
+  render(lang);
+})();
+</script>
+</body>
+</html>
