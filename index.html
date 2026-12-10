@@ -23,6 +23,10 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 .lang[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
 .flowrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:16px;align-items:center}
 .navlink{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.menu{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#16141C}
+.menu a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--soft);transition:background .15s,color .15s}
+.menu a span{color:var(--accent);font-size:11px}
+.menu a:hover,.menu a:focus-visible{background:var(--line);color:var(--paper);opacity:1}
 @media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.flowrow{font-size:11px!important;gap:8px}}
 </style>
 </head>
@@ -43,7 +47,7 @@ const COPY = {
     recTitle: 'Comprobantes', recSub: 'Mi proyecto principal son dos: una tienda que cobra con una billetera digital que también construí. Se integran como un comercio y una billetera reales, con webhooks firmados de por medio.',
     receipt: 'Comprobante', seeRepo: 'ver repositorio →',
     balEyebrow: 'Saldo disponible', balSub: 'Todo lo de abajo está usado en un repo público, con tests. Nada de logos de un tutorial.',
-    ctaA: 'Busco equipo en', ctaSub: 'Pagos, billeteras, conciliación, riesgo. Me motivan los sistemas en los que la gente confía su dinero, y donde cada operación tiene que ser correcta.',
+    ctaA: 'Busco equipo en', ctaSub: 'Pagos, billeteras, conciliación, riesgo. Me gustan los sistemas donde cada transacción es la confianza de alguien y la consistencia no es opcional.',
     transferTo: 'Transferir a', alias: 'contratar.a.lautaro', concept: 'Concepto', education: 'Formación', fee: 'Comisión',
     confirm: 'Confirmar → escribirme', footA: 'LR/ · fin del estado de cuenta', footB: 'saldo: cuadra',
     steps: [
@@ -96,7 +100,7 @@ const COPY = {
     recTitle: 'Receipts', recSub: 'My main project is two projects: an online store that takes payments through a digital wallet I also built. They integrate like a real merchant and wallet, with signed webhooks in between.',
     receipt: 'Receipt', seeRepo: 'view repository →',
     balEyebrow: 'Available balance', balSub: 'Everything below is used in a public repo, with tests. No logos from a tutorial.',
-    ctaA: 'Looking for a team in', ctaSub: 'Payments, wallets, reconciliation, risk. I’m drawn to systems people trust with their money, where every operation has to be right.',
+    ctaA: 'Looking for a team in', ctaSub: 'Payments, wallets, reconciliation, risk. I like systems where every transaction is someone’s trust and consistency isn’t optional.',
     transferTo: 'Transfer to', alias: 'hire.lautaro', concept: 'Reference', education: 'Training', fee: 'Fee',
     confirm: 'Confirm → email me', footA: 'LR/ · end of statement', footB: 'balance: reconciled',
     steps: [
@@ -168,7 +172,6 @@ const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 function render(lang) {
   const t = COPY[lang] || COPY.es;
   document.documentElement.lang = lang;
-  const btn = (href, label, extra = '') => `<a href="${href}" class="navlink" ${extra}>${esc(label)}</a>`;
 
   const flow = t.steps.map((s, i) => {
     const [dir, color = 'var(--paper)'] = FLOW_DIRS[i];
@@ -235,7 +238,7 @@ function render(lang) {
 <header class="wrap" style="padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between">
   <a href="#top" class="mono" style="font-weight:700;font-size:15px;text-decoration:none;letter-spacing:.04em">LR/ <span style="color:var(--muted);font-weight:400">lautaro risso</span></a>
   <nav class="mono" style="display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;align-items:center">
-    ${btn('#movimientos', t.navMov)}${btn('#comprobantes', t.navRec)}${btn('#saldo', t.navBal)}
+    <div class="menu">${[['#movimientos', t.navMov], ['#comprobantes', t.navRec], ['#saldo', t.navBal]].map(([h, l], i) => `<a href="${h}"><span>0${i + 1}</span>${esc(l)}</a>`).join('')}</div>
     <a href="#transferir" class="navlink" style="padding:0 16px;border:1px solid var(--accent);color:var(--accent);border-radius:999px">${esc(t.navOpen)}</a>
     <div role="group" aria-label="${esc(t.langLabel)}" style="display:inline-flex;padding:4px;gap:2px;border:1px solid var(--line);border-radius:999px">
       <button type="button" class="lang" data-lang="es" aria-pressed="${lang === 'es'}">ES</button>
