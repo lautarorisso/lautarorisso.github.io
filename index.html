@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-:root{--accent:#C6F24E;--ink:#0E100D;--paper:#EFEDE4;--muted:#9BA394;--soft:#C9C6BA;--line:#2B2F27}
+:root{--accent:#A78BFA;--ink:#0F0E13;--paper:#F0EEF4;--muted:#A19DAE;--soft:#CAC6D4;--line:#2C2A33}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif}
@@ -18,7 +18,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
 .wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
 .tear{height:10px;background:radial-gradient(circle at 10px 0,transparent 9px,var(--paper) 10px) 0 0/20px 100% repeat-x}
-.lead{flex:1 1 auto;border-bottom:2px dotted #B9B5A6;transform:translateY(-5px);min-width:24px}
+.lead{flex:1 1 auto;border-bottom:2px dotted #BAB5C8;transform:translateY(-5px);min-width:24px}
 .lang{min-width:44px;min-height:36px;border:0;border-radius:999px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;cursor:pointer;background:transparent;color:var(--soft)}
 .lang[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
 .flowrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:16px;align-items:center}
@@ -35,8 +35,7 @@ const COPY = {
     navMov: 'movimientos', navRec: 'comprobantes', navBal: 'saldo', navOpen: '● disponible para fintech', langLabel: 'Idioma',
     eyebrow: 'Estado de cuenta · Backend Java · Java 21 / Spring',
     h1a: 'Cobrar una vez.', h1b: 'Exactamente una.',
-    heroA: 'Soy Lautaro, backend engineer. Diseño APIs y microservicios para el caso feo: el webhook que llega dos veces, la reserva que vence a mitad del pago, el servicio que no contesta. Todo se levanta con',
-    heroB: 'y viene con tests.', charged: 'cobrado',
+    heroA: 'Soy Lautaro, backend engineer. Diseño APIs y microservicios para el caso feo: el webhook que llega dos veces, la reserva que vence a mitad del pago, el servicio que no contesta.', charged: 'cobrado',
     flowLabel: 'Flujo de un pago entre la Tienda y la Billetera', store: 'Tienda', wallet: 'Billetera', flowHead: 'pedido #1042 · log en vivo',
     finalLabel: 'estado final:', finalState: 'PAID · stock vendido ×1 · saldo cuadra', twoSystems: 'dos sistemas míos, integrados',
     movTitle: 'Movimientos', movSub: 'Lo que un equipo fintech pide hoy, y dónde lo podés auditar en mi código.',
@@ -44,7 +43,7 @@ const COPY = {
     recTitle: 'Comprobantes', recSub: 'Mi proyecto principal son dos: una tienda que cobra con una billetera digital que también construí. Se integran como un comercio y una billetera reales, con webhooks firmados de por medio.',
     receipt: 'Comprobante', seeRepo: 'ver repositorio →',
     balEyebrow: 'Saldo disponible', balSub: 'Todo lo de abajo está usado en un repo público, con tests. Nada de logos de un tutorial.',
-    ctaA: 'Busco equipo en', ctaSub: 'Pagos, billeteras, conciliación, riesgo. Si en tu equipo un bug se mide en plata, quiero estar ahí.',
+    ctaA: 'Busco equipo en', ctaSub: 'Pagos, billeteras, conciliación, riesgo. Me motivan los sistemas en los que la gente confía su dinero, y donde cada operación tiene que ser correcta.',
     transferTo: 'Transferir a', alias: 'contratar.a.lautaro', concept: 'Concepto', education: 'Formación', fee: 'Comisión',
     confirm: 'Confirmar → escribirme', footA: 'LR/ · fin del estado de cuenta', footB: 'saldo: cuadra',
     steps: [
@@ -89,8 +88,7 @@ const COPY = {
     navMov: 'ledger', navRec: 'receipts', navBal: 'balance', navOpen: '● open to fintech roles', langLabel: 'Language',
     eyebrow: 'Account statement · Java backend · Java 21 / Spring',
     h1a: 'Charge once.', h1b: 'Exactly once.',
-    heroA: 'I’m Lautaro, a backend engineer. I design APIs and microservices for the ugly case: the webhook that arrives twice, the reservation that expires mid-payment, the service that stops answering. Everything starts with',
-    heroB: 'and ships with tests.', charged: 'charged',
+    heroA: 'I’m Lautaro, a backend engineer. I design APIs and microservices for the ugly case: the webhook that arrives twice, the reservation that expires mid-payment, the service that stops answering.', charged: 'charged',
     flowLabel: 'Payment flow between the Store and the Wallet', store: 'Store', wallet: 'Wallet', flowHead: 'order #1042 · live log',
     finalLabel: 'final state:', finalState: 'PAID · stock sold ×1 · balance reconciles', twoSystems: 'two systems I built, integrated',
     movTitle: 'Ledger', movSub: 'What fintech teams ask for today, and where you can audit it in my code.',
@@ -98,7 +96,7 @@ const COPY = {
     recTitle: 'Receipts', recSub: 'My main project is two projects: an online store that takes payments through a digital wallet I also built. They integrate like a real merchant and wallet, with signed webhooks in between.',
     receipt: 'Receipt', seeRepo: 'view repository →',
     balEyebrow: 'Available balance', balSub: 'Everything below is used in a public repo, with tests. No logos from a tutorial.',
-    ctaA: 'Looking for a team in', ctaSub: 'Payments, wallets, reconciliation, risk. If a bug on your team is measured in money, I want to be there.',
+    ctaA: 'Looking for a team in', ctaSub: 'Payments, wallets, reconciliation, risk. I’m drawn to systems people trust with their money, where every operation has to be right.',
     transferTo: 'Transfer to', alias: 'hire.lautaro', concept: 'Reference', education: 'Training', fee: 'Fee',
     confirm: 'Confirm → email me', footA: 'LR/ · end of statement', footB: 'balance: reconciled',
     steps: [
@@ -189,10 +187,10 @@ function render(lang) {
   }).join('');
 
   const pillars = t.pillars.map((p, i) => `
-    <div style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:22px 0;border-bottom:1px solid #CFCBBD;align-items:baseline">
-      <span class="mono" style="flex:0 0 48px;font-size:13px;color:#55584C">${String(i + 1).padStart(3, '0')}</span>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:22px 0;border-bottom:1px solid #D2CEDC;align-items:baseline">
+      <span class="mono" style="flex:0 0 48px;font-size:13px;color:#57536A">${String(i + 1).padStart(3, '0')}</span>
       <h3 style="flex:1 1 260px;margin:0;font-size:22px;line-height:1.2">${esc(p[0])}</h3>
-      <p style="flex:2 1 380px;margin:0;font-size:15px;line-height:1.6;color:#3D4036">${esc(p[1])}</p>
+      <p style="flex:2 1 380px;margin:0;font-size:15px;line-height:1.6;color:#3E3B4A">${esc(p[1])}</p>
       <span class="mono" style="flex:0 1 200px;text-align:right;font-size:12px;line-height:1.5">${esc(p[2])}</span>
     </div>`).join('');
 
@@ -200,18 +198,18 @@ function render(lang) {
     const m = RECEIPT_META[i];
     const lines = r.lines.map((l) => `
       <div style="display:flex;flex-direction:column;gap:4px">
-        <div style="display:flex;gap:8px;align-items:flex-end"><span style="font-weight:700">${esc(l[0])}</span><span class="lead"></span><span style="color:#2F6B00;font-weight:700">OK</span></div>
-        <span style="font-family:Inter,sans-serif;font-size:14px;color:#3D4036">${esc(l[1])}</span>
+        <div style="display:flex;gap:8px;align-items:flex-end"><span style="font-weight:700">${esc(l[0])}</span><span class="lead"></span><span style="color:#5B3FB8;font-weight:700">OK</span></div>
+        <span style="font-family:Inter,sans-serif;font-size:14px;color:#3E3B4A">${esc(l[1])}</span>
       </div>`).join('');
-    return `<article style="color:#15170F;display:flex;flex-direction:column">
+    return `<article style="color:#16141C;display:flex;flex-direction:column">
       <div class="tear" aria-hidden="true"></div>
       <div style="background:var(--paper);padding:24px 28px 28px;display:flex;flex-direction:column;gap:18px">
-        <div class="mono" style="display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55584C"><span>${esc(t.receipt)} ${m.code}</span><span>${esc(r.kind)}</span></div>
+        <div class="mono" style="display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#57536A"><span>${esc(t.receipt)} ${m.code}</span><span>${esc(r.kind)}</span></div>
         <h3 style="margin:0;font-size:32px;line-height:1.05;letter-spacing:-.01em">${esc(r.name)}</h3>
         <div class="mono" style="display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.45">${lines}</div>
-        <div class="mono" style="border-top:2px dashed #B9B5A6;padding-top:14px;display:flex;flex-direction:column;gap:12px;font-size:12px;line-height:1.6;color:#3D4036">
+        <div class="mono" style="border-top:2px dashed #BAB5C8;padding-top:14px;display:flex;flex-direction:column;gap:12px;font-size:12px;line-height:1.6;color:#3E3B4A">
           <span>${esc(m.tech)}</span>
-          <a href="${m.url}" style="color:#15170F;font-weight:700;min-height:44px;display:inline-flex;align-items:center">${esc(t.seeRepo)}</a>
+          <a href="${m.url}" style="color:#16141C;font-weight:700;min-height:44px;display:inline-flex;align-items:center">${esc(t.seeRepo)}</a>
         </div>
       </div>
       <div class="tear" aria-hidden="true" style="transform:rotate(180deg)"></div>
@@ -251,7 +249,7 @@ function render(lang) {
   <p class="mono" style="margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">${esc(t.eyebrow)}</p>
   <h1 style="margin:0;font-size:clamp(52px,9vw,128px);line-height:.92;letter-spacing:-.04em;font-weight:700"><span style="display:block">${esc(t.h1a)}</span><span style="display:block;color:var(--accent)">${esc(t.h1b)}</span></h1>
   <div style="display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-end;justify-content:space-between">
-    <p style="margin:0;font-size:19px;line-height:1.6;color:var(--soft);max-width:600px;flex:1 1 420px">${esc(t.heroA)} <span class="mono" style="color:var(--paper)">docker compose up</span> ${esc(t.heroB)}</p>
+    <p style="margin:0;font-size:19px;line-height:1.6;color:var(--soft);max-width:600px;flex:1 1 420px">${esc(t.heroA)}</p>
     <div class="mono" style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)">
       <span style="text-decoration:line-through;text-decoration-color:#E2674A;text-decoration-thickness:2px">${esc(t.charged)} ×2</span>
       <span aria-hidden="true">→</span>
@@ -261,7 +259,7 @@ function render(lang) {
 </section>
 
 <section aria-label="${esc(t.flowLabel)}" class="wrap" style="padding-top:24px;padding-bottom:96px">
-  <div style="border:1px solid var(--line);border-radius:16px;padding:28px 28px 20px;background:#13160F;overflow-x:auto">
+  <div style="border:1px solid var(--line);border-radius:16px;padding:28px 28px 20px;background:#16141C;overflow-x:auto">
     <div class="mono flowrow" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid var(--line)">
       <span>${esc(t.store)} <span style="color:var(--muted)">· e-commerce</span></span>
       <span style="text-align:center;color:var(--muted)">${esc(t.flowHead)}</span>
@@ -272,14 +270,14 @@ function render(lang) {
   </div>
 </section>
 
-<section id="movimientos" style="background:var(--paper);color:#15170F">
+<section id="movimientos" style="background:var(--paper);color:#16141C">
   <div class="wrap" style="padding-top:88px;padding-bottom:88px;display:flex;flex-direction:column;gap:40px">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
       <h2 style="margin:0;font-size:48px;line-height:1;letter-spacing:-.02em">${esc(t.movTitle)}</h2>
-      <p class="mono" style="margin:0;font-size:13px;color:#55584C;max-width:420px">${esc(t.movSub)}</p>
+      <p class="mono" style="margin:0;font-size:13px;color:#57536A;max-width:420px">${esc(t.movSub)}</p>
     </div>
-    <div style="display:flex;flex-direction:column;border-top:2px solid #15170F">
-      <div class="mono" style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#55584C;border-bottom:1px solid #15170F">
+    <div style="display:flex;flex-direction:column;border-top:2px solid #16141C">
+      <div class="mono" style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#57536A;border-bottom:1px solid #16141C">
         <span style="flex:0 0 48px">N°</span><span style="flex:1 1 260px">${esc(t.colConcept)}</span><span style="flex:2 1 380px">${esc(t.colDetail)}</span><span style="flex:0 1 200px;text-align:right">${esc(t.colProof)}</span>
       </div>
       ${pillars}
@@ -312,19 +310,19 @@ function render(lang) {
     <h2 style="margin:0;font-size:clamp(44px,6vw,80px);line-height:.95;letter-spacing:-.03em">${esc(t.ctaA)} <span style="color:var(--accent)">fintech.</span></h2>
     <p style="margin:0;font-size:18px;line-height:1.6;color:var(--soft);max-width:520px">${esc(t.ctaSub)}</p>
   </div>
-  <div style="flex:1 1 420px;background:var(--paper);color:#15170F;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px">
-    <p class="mono" style="margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#55584C">${esc(t.transferTo)}</p>
+  <div style="flex:1 1 420px;background:var(--paper);color:#16141C;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px">
+    <p class="mono" style="margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#57536A">${esc(t.transferTo)}</p>
     <div style="display:flex;align-items:center;gap:16px">
-      <span aria-hidden="true" style="width:52px;height:52px;border-radius:50%;background:#15170F;color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px">LR</span>
-      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:20px">Lautaro Risso</span><span class="mono" style="font-size:13px;color:#55584C">alias: ${esc(t.alias)}</span></div>
+      <span aria-hidden="true" style="width:52px;height:52px;border-radius:50%;background:#16141C;color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px">LR</span>
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:20px">Lautaro Risso</span><span class="mono" style="font-size:13px;color:#57536A">alias: ${esc(t.alias)}</span></div>
     </div>
-    <div class="mono" style="display:flex;flex-direction:column;gap:10px;font-size:13px;border-top:1px dashed #B9B5A6;padding-top:16px">
+    <div class="mono" style="display:flex;flex-direction:column;gap:10px;font-size:13px;border-top:1px dashed #BAB5C8;padding-top:16px">
       ${kv(t.concept, 'Backend Java · Fintech')}${kv(t.education, 'Digital House')}${kv(t.fee, '$ 0')}
     </div>
-    <a href="${LINKS.email}" style="display:flex;align-items:center;justify-content:center;min-height:54px;background:#15170F;color:var(--paper);text-decoration:none;border-radius:12px;font-weight:600;font-size:16px">${esc(t.confirm)}</a>
+    <a href="${LINKS.email}" style="display:flex;align-items:center;justify-content:center;min-height:54px;background:#16141C;color:var(--paper);text-decoration:none;border-radius:12px;font-weight:600;font-size:16px">${esc(t.confirm)}</a>
     <div class="mono" style="display:flex;gap:12px;font-size:13px">
-      <a href="${LINKS.linkedin}" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #15170F;border-radius:10px;text-decoration:none">LinkedIn</a>
-      <a href="${LINKS.github}" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #15170F;border-radius:10px;text-decoration:none">GitHub</a>
+      <a href="${LINKS.linkedin}" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #16141C;border-radius:10px;text-decoration:none">LinkedIn</a>
+      <a href="${LINKS.github}" style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #16141C;border-radius:10px;text-decoration:none">GitHub</a>
     </div>
   </div>
 </section>
