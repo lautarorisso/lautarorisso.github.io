@@ -22,6 +22,9 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 .lang{min-width:44px;min-height:36px;border:0;border-radius:999px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;cursor:pointer;background:transparent;color:var(--soft)}
 .lang[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
 .flowrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:16px;align-items:center}
+.repo{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:10px;background:var(--accent);color:#16141C;font:700 14px Inter,sans-serif;text-decoration:none;box-shadow:0 0 0 0 rgba(167,139,250,.5);transition:transform .15s,box-shadow .15s,background .15s}
+.repo:hover,.repo:focus-visible{opacity:1;background:#B9A2FC;transform:translateY(-2px);box-shadow:0 6px 18px -6px rgba(124,92,255,.7)}
+.repo .arr{transition:transform .15s}.repo:hover .arr{transform:translateX(3px)}
 .navlink{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .menu{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#16141C}
 .menu a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--soft);transition:background .15s,color .15s}
@@ -51,8 +54,8 @@ const COPY = {
     movTitle: 'Movimientos', movSub: 'Lo que un equipo fintech pide hoy, y dónde lo podés auditar en mi código.',
     colConcept: 'Concepto', colDetail: 'Detalle', colProof: 'Comprobante',
     recTitle: 'Comprobantes', recSub: 'Mi proyecto principal son dos: una tienda que cobra con una billetera digital que también construí. Se integran como un comercio y una billetera reales, con webhooks firmados de por medio.',
-    receipt: 'Comprobante', seeRepo: 'ver repositorio →',
-    balEyebrow: 'Saldo disponible', balSub: 'Todo lo de abajo está usado en un repo público, con tests. Nada de logos de un tutorial.',
+    receipt: 'Comprobante', seeRepo: 'Ver repositorio',
+    balEyebrow: 'Stack disponible', balTitle: 'Saldo', balSub: 'Todo esto está usado en un repo público, con tests. Nada de logos de un tutorial.',
     ctaA: 'Busco equipo en', ctaSub: 'Pagos, billeteras, conciliación, riesgo. Me gustan los sistemas donde cada transacción es la confianza de alguien y la consistencia no es opcional.',
     transferTo: 'Transferir a', alias: 'contratar.a.lautaro', concept: 'Concepto', education: 'Formación', fee: 'Comisión',
     confirm: 'Confirmar → escribirme', footA: 'LR/ · fin del estado de cuenta', footB: 'saldo: cuadra',
@@ -104,8 +107,8 @@ const COPY = {
     movTitle: 'Ledger', movSub: 'What fintech teams ask for today, and where you can audit it in my code.',
     colConcept: 'Item', colDetail: 'Detail', colProof: 'Proof',
     recTitle: 'Receipts', recSub: 'My main project is two projects: an online store that takes payments through a digital wallet I also built. They integrate like a real merchant and wallet, with signed webhooks in between.',
-    receipt: 'Receipt', seeRepo: 'view repository →',
-    balEyebrow: 'Available balance', balSub: 'Everything below is used in a public repo, with tests. No logos from a tutorial.',
+    receipt: 'Receipt', seeRepo: 'View repository',
+    balEyebrow: 'Available stack', balTitle: 'Balance', balSub: 'Everything here is used in a public repo, with tests. No logos from a tutorial.',
     ctaA: 'Looking for a team in', ctaSub: 'Payments, wallets, reconciliation, risk. I like systems where every transaction is someone’s trust and consistency isn’t optional.',
     transferTo: 'Transfer to', alias: 'hire.lautaro', concept: 'Reference', education: 'Training', fee: 'Fee',
     confirm: 'Confirm → email me', footA: 'LR/ · end of statement', footB: 'balance: reconciled',
@@ -218,7 +221,7 @@ function render(lang) {
         <div class="mono" style="display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.45">${lines}</div>
         <div class="mono" style="border-top:2px dashed #BAB5C8;padding-top:14px;display:flex;flex-direction:column;gap:12px;font-size:12px;line-height:1.6;color:#3E3B4A">
           <span>${esc(m.tech)}</span>
-          <a href="${m.url}" style="color:#16141C;font-weight:700;min-height:44px;display:inline-flex;align-items:center">${esc(t.seeRepo)}</a>
+          <a href="${m.url}" class="repo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>${esc(t.seeRepo)}</span><span aria-hidden="true" class="arr">→</span></a>
         </div>
       </div>
       <div class="tear" aria-hidden="true" style="transform:rotate(180deg)"></div>
@@ -307,7 +310,7 @@ function render(lang) {
   <div class="wrap" style="padding-top:88px;padding-bottom:88px;display:flex;flex-wrap:wrap;gap:48px">
     <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px">
       <p class="mono" style="margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">${esc(t.balEyebrow)}</p>
-      <h2 style="margin:0;font-size:48px;line-height:1;letter-spacing:-.02em">Stack</h2>
+      <h2 style="margin:0;font-size:48px;line-height:1;letter-spacing:-.02em">${esc(t.balTitle)}</h2>
       <p style="margin:0;font-size:16px;line-height:1.6;color:var(--soft);max-width:380px">${esc(t.balSub)}</p>
     </div>
     <div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column">${stack}</div>
